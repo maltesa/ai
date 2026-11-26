@@ -349,6 +349,15 @@ The following optional provider options are available for Google Vertex models:
   Optional. The name of the cached content used as context to serve the prediction.
   Format: projects/\{project\}/locations/\{location\}/cachedContents/\{cachedContent\}
 
+- **cacheControl** _\{ mode: 'off' \}_
+
+  Optional. Request-level cache control, sent as the top-level `cacheControl` field of the request.
+  `mode: 'off'` asks the API not to cache the request.
+  Google announced request-level cache control for Gemini 4 and later models starting January 12, 2027,
+  when cache writes are billed at 1.25x the standard input token price by default.
+  The API rejects the field before the rollout.
+  See [Google Cloud context caching documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview).
+
 - **structuredOutputs** _boolean_
 
   Optional. Enable structured output. Default is true.
@@ -2576,61 +2585,63 @@ The following option definitions are generated from the provider catalog.
 
 {/* model-capabilities:google-vertex-provider-options:start */}
 
-| Operation     | Option                        | Description                                           |
-| ------------- | ----------------------------- | ----------------------------------------------------- |
-| language      | `responseModalities`          | Response modalities to generate.                      |
-| language      | `thinkingConfig`              | Thinking budget, level, and thought output.           |
-| language      | `cachedContent`               | Cached content to use as request context.             |
-| language      | `structuredOutputs`           | Whether to send the JSON response schema.             |
-| language      | `safetySettings`              | Safety settings for the request.                      |
-| language      | `threshold`                   | Default threshold for configurable safety categories. |
-| language      | `audioTimestamp`              | Enable timestamp understanding for audio.             |
-| language      | `labels`                      | Billing labels. Vertex AI only.                       |
-| language      | `mediaResolution`             | Resolution used to process media inputs.              |
-| language      | `imageConfig`                 | Image generation configuration.                       |
-| language      | `retrievalConfig`             | Retrieval configuration for tools.                    |
-| language      | `streamFunctionCallArguments` | Stream function arguments. Vertex AI only.            |
-| language      | `serviceTier`                 | Service tier. Gemini API only.                        |
-| language      | `continuationToken`           | Resume a response using its continuation token.       |
-| language      | `sharedRequestType`           | Shared PayGo tier. Vertex AI only.                    |
-| language      | `requestType`                 | Request routing type. Vertex AI only.                 |
-| image         | `thinkingConfig`              | Thinking budget, level, and thought output.           |
-| image         | `cachedContent`               | Cached content to use as request context.             |
-| image         | `structuredOutputs`           | Whether to send the JSON response schema.             |
-| image         | `safetySettings`              | Safety settings for the request.                      |
-| image         | `threshold`                   | Default threshold for configurable safety categories. |
-| image         | `audioTimestamp`              | Enable timestamp understanding for audio.             |
-| image         | `labels`                      | Billing labels. Vertex AI only.                       |
-| image         | `mediaResolution`             | Resolution used to process media inputs.              |
-| image         | `imageConfig`                 | Image generation configuration.                       |
-| image         | `retrievalConfig`             | Retrieval configuration for tools.                    |
-| image         | `streamFunctionCallArguments` | Stream function arguments. Vertex AI only.            |
-| image         | `serviceTier`                 | Service tier. Gemini API only.                        |
-| image         | `continuationToken`           | Resume a response using its continuation token.       |
-| image         | `sharedRequestType`           | Shared PayGo tier. Vertex AI only.                    |
-| image         | `requestType`                 | Request routing type. Vertex AI only.                 |
-| embedding     | `outputDimensionality`        | Reduced output dimensions.                            |
-| embedding     | `taskType`                    | Task for which embeddings are optimized.              |
-| embedding     | `title`                       | Document title; requires RETRIEVAL_DOCUMENT.          |
-| embedding     | `autoTruncate`                | Truncate inputs exceeding the model context.          |
-| speech        | `speechMetadata`              | Directions for Gemini 3.8 speech.                     |
-| speech        | `turns`                       | Structured transcript for Gemini 3.8 speech.          |
-| speech        | `multiSpeakerVoiceConfig`     | Voice configuration for dialogue speakers.            |
-| transcription | `languageCodes`               | Language hints or automatic language detection.       |
-| transcription | `enableAutomaticPunctuation`  | Include punctuation in Cloud Speech transcripts.      |
-| transcription | `enableWordTimeOffsets`       | Include Cloud Speech word timestamps.                 |
-| transcription | `region`                      | Cloud Speech region.                                  |
-| transcription | `customVocabulary`            | Vocabulary hints for Gemini transcription.            |
-| transcription | `wordTimestamp`               | Include Gemini word timestamps.                       |
-| transcription | `diarization`                 | Enable Gemini speaker diarization.                    |
-| transcription | `mode`                        | Verbatim or smart Gemini transcription formatting.    |
-| transcription | `streaming`                   | Live Gemini voice activity detection.                 |
-| video         | `pollIntervalMs`              | Polling interval.                                     |
-| video         | `pollTimeoutMs`               | Polling timeout.                                      |
-| video         | `personGeneration`            | Policy for generating people.                         |
-| video         | `negativePrompt`              | Content to avoid.                                     |
-| video         | `generateAudio`               | Generate synchronized audio.                          |
-| video         | `gcsOutputDirectory`          | Cloud Storage output directory.                       |
-| video         | `referenceImages`             | Reference images for video generation.                |
+| Operation     | Option                        | Description                                               |
+| ------------- | ----------------------------- | --------------------------------------------------------- |
+| language      | `responseModalities`          | Response modalities to generate.                          |
+| language      | `thinkingConfig`              | Thinking budget, level, and thought output.               |
+| language      | `cachedContent`               | Cached content to use as request context.                 |
+| language      | `cacheControl`                | Request-level cache control, such as turning caching off. |
+| language      | `structuredOutputs`           | Whether to send the JSON response schema.                 |
+| language      | `safetySettings`              | Safety settings for the request.                          |
+| language      | `threshold`                   | Default threshold for configurable safety categories.     |
+| language      | `audioTimestamp`              | Enable timestamp understanding for audio.                 |
+| language      | `labels`                      | Billing labels. Vertex AI only.                           |
+| language      | `mediaResolution`             | Resolution used to process media inputs.                  |
+| language      | `imageConfig`                 | Image generation configuration.                           |
+| language      | `retrievalConfig`             | Retrieval configuration for tools.                        |
+| language      | `streamFunctionCallArguments` | Stream function arguments. Vertex AI only.                |
+| language      | `serviceTier`                 | Service tier. Gemini API only.                            |
+| language      | `continuationToken`           | Resume a response using its continuation token.           |
+| language      | `sharedRequestType`           | Shared PayGo tier. Vertex AI only.                        |
+| language      | `requestType`                 | Request routing type. Vertex AI only.                     |
+| image         | `thinkingConfig`              | Thinking budget, level, and thought output.               |
+| image         | `cachedContent`               | Cached content to use as request context.                 |
+| image         | `cacheControl`                | Request-level cache control, such as turning caching off. |
+| image         | `structuredOutputs`           | Whether to send the JSON response schema.                 |
+| image         | `safetySettings`              | Safety settings for the request.                          |
+| image         | `threshold`                   | Default threshold for configurable safety categories.     |
+| image         | `audioTimestamp`              | Enable timestamp understanding for audio.                 |
+| image         | `labels`                      | Billing labels. Vertex AI only.                           |
+| image         | `mediaResolution`             | Resolution used to process media inputs.                  |
+| image         | `imageConfig`                 | Image generation configuration.                           |
+| image         | `retrievalConfig`             | Retrieval configuration for tools.                        |
+| image         | `streamFunctionCallArguments` | Stream function arguments. Vertex AI only.                |
+| image         | `serviceTier`                 | Service tier. Gemini API only.                            |
+| image         | `continuationToken`           | Resume a response using its continuation token.           |
+| image         | `sharedRequestType`           | Shared PayGo tier. Vertex AI only.                        |
+| image         | `requestType`                 | Request routing type. Vertex AI only.                     |
+| embedding     | `outputDimensionality`        | Reduced output dimensions.                                |
+| embedding     | `taskType`                    | Task for which embeddings are optimized.                  |
+| embedding     | `title`                       | Document title; requires RETRIEVAL_DOCUMENT.              |
+| embedding     | `autoTruncate`                | Truncate inputs exceeding the model context.              |
+| speech        | `speechMetadata`              | Directions for Gemini 3.8 speech.                         |
+| speech        | `turns`                       | Structured transcript for Gemini 3.8 speech.              |
+| speech        | `multiSpeakerVoiceConfig`     | Voice configuration for dialogue speakers.                |
+| transcription | `languageCodes`               | Language hints or automatic language detection.           |
+| transcription | `enableAutomaticPunctuation`  | Include punctuation in Cloud Speech transcripts.          |
+| transcription | `enableWordTimeOffsets`       | Include Cloud Speech word timestamps.                     |
+| transcription | `region`                      | Cloud Speech region.                                      |
+| transcription | `customVocabulary`            | Vocabulary hints for Gemini transcription.                |
+| transcription | `wordTimestamp`               | Include Gemini word timestamps.                           |
+| transcription | `diarization`                 | Enable Gemini speaker diarization.                        |
+| transcription | `mode`                        | Verbatim or smart Gemini transcription formatting.        |
+| transcription | `streaming`                   | Live Gemini voice activity detection.                     |
+| video         | `pollIntervalMs`              | Polling interval.                                         |
+| video         | `pollTimeoutMs`               | Polling timeout.                                          |
+| video         | `personGeneration`            | Policy for generating people.                             |
+| video         | `negativePrompt`              | Content to avoid.                                         |
+| video         | `generateAudio`               | Generate synchronized audio.                              |
+| video         | `gcsOutputDirectory`          | Cloud Storage output directory.                           |
+| video         | `referenceImages`             | Reference images for video generation.                    |
 
 {/* model-capabilities:google-vertex-provider-options:end */}

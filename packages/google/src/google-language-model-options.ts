@@ -34,6 +34,20 @@ export const googleLanguageModelOptions = lazySchema(() =>
       cachedContent: z.string().optional(),
 
       /**
+       * Optional. Request-level cache control, sent as the top-level
+       * `cacheControl` field. Google announced request-level cache control
+       * for Gemini 4 and later models starting January 12, 2027. Requests
+       * that include it are rejected before the API rolls it out.
+       *
+       * https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview
+       */
+      cacheControl: z
+        .object({
+          mode: z.enum(['off']),
+        })
+        .optional(),
+
+      /**
        * Optional. Enable structured output. Default is true.
        *
        * This is useful when the JSON Schema contains elements that are

@@ -22,6 +22,9 @@ export const googleProviderOptions = {
       description: 'Thinking budget, level, and thought output.',
     },
     cachedContent: { description: 'Cached content to use as request context.' },
+    cacheControl: {
+      description: 'Request-level cache control, such as turning caching off.',
+    },
     structuredOutputs: {
       description: 'Whether to send the JSON response schema.',
     },
@@ -1333,6 +1336,10 @@ function createGoogleLanguageModelEntry(
         sharedRequestType: vertexOnly,
         requestType: vertexOnly,
         serviceTier: { condition: 'Only supported on the Gemini API.' },
+        cacheControl: {
+          condition:
+            'Only supported on Gemini 4 and later models, starting January 12, 2027.',
+        },
         streamFunctionCallArguments: {
           condition:
             'Only supported for streaming requests on the Vertex AI API with Gemini 3 or newer.',
